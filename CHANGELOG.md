@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.0.1](https://github.com/je09/pTV/compare/v2.0.0...v2.0.1) (2026-12-07)
+
+
+### 🐛 Fixes
+
+* **ios:** disable pull to refresh on home ([d36f346](https://github.com/je09/pTV/commit/d36f3463c0a9afd914b4fa7c8362e418430860dd))
+* **ios:** disable pull to refresh on home ([55abd2f](https://github.com/je09/pTV/commit/55abd2fd904d1a9ce083fc739e5cd3f5b4670c47))
+* **ios:** match Apple TV home interactions ([c126fc5](https://github.com/je09/pTV/commit/c126fc5f8c05e413c678861884a781a42fe894ac))
+* **ios:** match Apple TV home interactions ([43f7139](https://github.com/je09/pTV/commit/43f7139fceabe8c14e1ebcf2b31754a2e78e82ae))
+
 ## [2.0.0](https://github.com/je09/kinopub-mac-client/compare/v1.5.0...v2.0.0) (2026-12-03)
 
 
