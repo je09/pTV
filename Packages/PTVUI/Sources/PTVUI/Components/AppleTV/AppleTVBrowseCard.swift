@@ -1,5 +1,21 @@
 import SwiftUI
 
+public struct AppleTVCardButtonStyle: ButtonStyle {
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+  public init() {}
+
+  public func makeBody(configuration: Configuration) -> some View {
+    configuration.label
+      .scaleEffect(configuration.isPressed && !reduceMotion ? 1.04 : 1)
+      .shadow(
+        color: .black.opacity(configuration.isPressed ? 0.35 : 0),
+        radius: 12,
+        y: 6)
+      .animation(reduceMotion ? nil : .easeOut(duration: 0.16), value: configuration.isPressed)
+  }
+}
+
 /// Shared Apple TV-style artwork tile for genres, collections and library destinations.
 public struct AppleTVBrowseCard: View {
   private let title: String

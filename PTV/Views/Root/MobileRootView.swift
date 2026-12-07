@@ -77,17 +77,13 @@ struct MobileRootView: View {
 
   private var tabs: some View {
     TabView(selection: $selectedTab) {
-      networkSection(.search)
-        .tabItem { tabLabel("Search".localized, systemImage: "magnifyingglass") }
-        .tag(Tab.search)
+      networkSection(.new)
+        .tabItem { tabLabel("Home".localized, systemImage: "house") }
+        .tag(Tab.home)
 
       networkSection(.watching)
         .tabItem { tabLabel("Watching".localized, systemImage: "play.tv") }
         .tag(Tab.watching)
-
-      networkSection(.new)
-        .tabItem { tabLabel("Home".localized, systemImage: "house") }
-        .tag(Tab.home)
 
       networkSection(.history)
         .tabItem { tabLabel("History".localized, systemImage: "clock.arrow.circlepath") }
@@ -96,6 +92,10 @@ struct MobileRootView: View {
       more
         .tabItem { tabLabel("More".localized, systemImage: "ellipsis") }
         .tag(Tab.more)
+
+      networkSection(.search)
+        .tabItem { tabLabel("Search".localized, systemImage: "magnifyingglass") }
+        .tag(Tab.search)
     }
     .toolbarBackground(Color.PTV.background, for: .tabBar)
     .toolbarBackground(.visible, for: .tabBar)
