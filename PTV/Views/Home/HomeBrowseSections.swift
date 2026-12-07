@@ -182,7 +182,7 @@ struct HomeBrowseSections: View {
               systemImage: "folder.fill",
               tint: .orange)
           }
-          .buttonStyle(.plain)
+          .buttonStyle(AppleTVCardButtonStyle())
         }
       }
     }
@@ -219,7 +219,7 @@ struct HomeBrowseSections: View {
               imageURL: collectionsModel.collectionItems[collection.id]?.first?.posters.medium,
               tint: AppleTVBrowseArtwork.tint(forCollectionID: collection.id))
           }
-          .buttonStyle(.plain)
+          .buttonStyle(AppleTVCardButtonStyle())
         }
       }
       .accessibilityElement(children: .contain)
@@ -242,6 +242,6 @@ struct HomeBrowseSections: View {
         systemImage: icon,
         tint: tint)
     }
-    .buttonStyle(.plain)
+    .buttonStyle(AppleTVCardButtonStyle())
   }
 }

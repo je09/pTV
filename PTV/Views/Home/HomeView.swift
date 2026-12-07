@@ -167,11 +167,15 @@ struct HomeView: View {
 #endif
     } else {
       GeometryReader { proxy in
+        let minY = proxy.frame(in: .named("home-hero-scroll")).minY
+        let pullDistance = WindowHeroPolicy.pullDistance(minY: minY)
+
         ZStack {
           if let hero = currentFeaturedItem {
-            heroPage(hero)
+            heroPage(hero, height: heroHeight + pullDistance)
               .id(hero.id)
               .frame(width: heroPageWidth(available: proxy.size.width))
+              .offset(y: -pullDistance)
               .transition(.opacity.combined(with: .scale(scale: 1.01)))
           }
           
@@ -198,7 +202,7 @@ struct HomeView: View {
         }
         .frame(maxWidth: .infinity)
         .contentShape(Rectangle())
-        .legacyWindowHeroOffset(proxy.frame(in: .named("home-hero-scroll")).minY)
+        .legacyWindowHeroOffset(minY)
         .onHover { heroHovered = $0 }
         // Recognize carousel swipes alongside child controls instead of pre-empting their clicks.
         .simultaneousGesture(heroSwipeGesture)
@@ -375,12 +379,13 @@ struct HomeView: View {
   }
   
   @ViewBuilder
-  private func heroPage(_ hero: HomeHeroItem) -> some View {
+  private func heroPage(_ hero: HomeHeroItem, height: CGFloat) -> some View {
     HeroBackdrop(
       imageURL: hero.posterURL?.absoluteString ?? "",
       videoURL: hero.trailerURL?.absoluteString,
-      height: heroHeight,
+      height: height,
       style: .splitView,
+      transparentBase: heroTransparentBase,
       videoMuted: $heroVideoMuted,
       showsCarouselControls: false
     ) {
@@ -396,6 +401,14 @@ struct HomeView: View {
     }
     .contentShape(Rectangle())
     .onTapGesture { focusedHeroID = nil }
+  }
+
+  private var heroTransparentBase: Bool? {
+#if os(iOS)
+    false
+#else
+    nil
+#endif
   }
 
   private func regularHeroContent(_ hero: HomeHeroItem) -> some View {
@@ -542,7 +555,7 @@ struct HomeView: View {
           )
           .overlay(alignment: .topTrailing) { MediaCardStatusBadge(summary: item) }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(AppleTVCardButtonStyle())
         .accessibilityLabel(item.localizedTitle)
       }
     }

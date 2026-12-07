@@ -70,6 +70,10 @@ enum WindowHeroPolicy {
   static func isVisible(minY: CGFloat, height: CGFloat) -> Bool {
     minY + height > titlebarClearance
   }
+
+  static func pullDistance(minY: CGFloat) -> CGFloat {
+    max(minY, 0)
+  }
 }
 
 extension EnvironmentValues {

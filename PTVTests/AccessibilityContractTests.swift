@@ -108,6 +108,12 @@ final class AccessibilityContractTests: XCTestCase {
     XCTAssertFalse(WindowHeroPolicy.isVisible(minY: -600, height: 552))
   }
 
+  func testWindowHeroStretchesOnlyDuringPullDown() {
+    XCTAssertEqual(WindowHeroPolicy.pullDistance(minY: -40), 0)
+    XCTAssertEqual(WindowHeroPolicy.pullDistance(minY: 0), 0)
+    XCTAssertEqual(WindowHeroPolicy.pullDistance(minY: 100), 100)
+  }
+
   func testScrolledHeroScrimHasVisibleTintForBothSplitViewSurfaces() {
     // Material-only blur is imperceptible over NavigationSplitView's already-blurred sidebar.
     // A non-zero shared tint is therefore required to avoid the gradient stopping at the divider.
