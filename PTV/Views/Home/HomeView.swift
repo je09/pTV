@@ -73,7 +73,6 @@ struct HomeView: View {
       }
       .background(Color.clear)
       .accessibilityIdentifier(AccessibilityID.homeScreen)
-      .refreshable { await model.refresh() }
       // Include the trailer URL in the task identity: list items initially have no playable trailer
       // and are enriched asynchronously without changing their media id.
       .task(id: featuredPreviewTaskID) {
